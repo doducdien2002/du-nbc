@@ -154,3 +154,35 @@
 }
 
 .hn-cmp-brand-logo--plain svg { width: 16px; height: 16px; }
+
+/* ===== Mobile liền mạch: bỏ khung ô / nền cột, chỉ giữ đường kẻ ngang ===== */
+@media (max-width: 640px) {
+  .hn-cmp-cell--us,
+  .hn-cmp .hn-cmp-row:not(.hn-cmp-row--head):hover .hn-cmp-cell--us { background: none; border-left: 0; border-right: 0; }
+  .hn-cmp-row { border-top-color: rgba(159,187,170,.08); }
+  .hn-cmp-row--head .hn-cmp-cell--us::after { display: none; }
+  .hn-cmp-row--head .hn-cmp-cell--us::before { top: -40px; width: 80%; height: 80px; opacity: .7; }
+
+  /* Tiêu đề cột: tên + nhãn, logo nhỏ nằm cùng dòng tên */
+  .hn-cmp-row--head > .hn-cmp-ctrl { border-bottom: 1px solid rgba(159,187,170,.08); }
+  .hn-cmp-brand { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 5px; row-gap: 4px; padding: 18px 4px 16px; }
+  .hn-cmp-brand-logo { width: 20px; height: 20px; margin: 0; border-radius: 0; background: none; box-shadow: none; }
+  .hn-cmp-brand-logo img { width: 20px; height: 20px; }
+  .hn-cmp-brand-logo--plain { display: none; }
+  .hn-cmp-brand b { font-size: .9rem; line-height: 1.25; white-space: nowrap; }
+  .hn-cmp-row { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .hn-cmp-brand em { grid-column: 1 / -1; font-size: 10px; }
+  .hn-cmp-cell--them.hn-cmp-brand { grid-template-columns: auto; }
+
+  /* Hàng: icon + chữ, căn giữa theo chiều dọc, không khung */
+  .hn-cmp-row:not(.hn-cmp-row--head) > .hn-cmp-label { padding: 16px 16px 6px; }
+  .hn-cmp-cell { padding: 8px 12px 18px 16px; align-items: center; gap: 10px; font-size: .84rem; }
+  .hn-cmp-cell--them { padding-left: 8px; }
+  .hn-cmp-ic { width: 24px; height: 24px; margin: 0; }
+  .hn-cmp-ic svg { width: 12px; height: 12px; }
+  .hn-cmp-ic--yes { background: none; }
+
+  /* Hàng tiền */
+  .hn-cmp-money { padding: 10px 8px 20px; }
+  .hn-cmp-bar { width: 80%; }
+}
