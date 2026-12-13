@@ -831,3 +831,8 @@ html body #bk-so-sanh-forex #bk-arc-table tr.bk-arc-row[data-broker="fpg"]:is(#h
 
 /* Ẩn nút "Feedback" ở máy tính bảng đầu trang cho tới khi có ảnh feedback thật (xoá dòng này để hiện lại) */
 #bc-home-hero [data-flip-front] .bc-home-hero-flip-button{display:none!important}
+
+/* Thanh menu trên điện thoại: nền đặc, không để chữ phía sau lộ qua logo */
+@media (max-width: 767px){
+  html body nav#site-toolbar.site-toolbar{background:#070d0b!important;background-color:#070d0b!important}
+}
