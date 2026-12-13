@@ -1,0 +1,366 @@
+/* ==========================================================================
+   19 — Khung chat hỗ trợ HOÀN NHANH
+   ========================================================================== */
+#bc-support-widget.hn-chat-widget {
+    position: fixed !important;
+    right: 20px !important;
+    bottom: 20px !important;
+    left: auto !important;
+    top: auto !important;
+    z-index: 2147483000 !important;
+    display: block !important;
+    width: auto !important;
+    font-family: inherit;
+}
+
+/* ---------- Nút mở ---------- */
+#bc-support-widget .hn-chat-launcher {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    margin-left: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: #06271d;
+    background: linear-gradient(140deg, #5cf2c0, #16dfa0 55%, #0fb985);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .4), 0 0 0 1px rgba(255, 255, 255, .25) inset;
+    cursor: pointer;
+    transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s ease;
+}
+#bc-support-widget .hn-chat-launcher::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid rgba(22, 223, 160, .6);
+    animation: hn-chat-ring 2.4s ease-out infinite;
+}
+#bc-support-widget .hn-chat-launcher:hover { transform: translateY(-3px) scale(1.04); }
+#bc-support-widget .hn-chat-launcher:focus-visible { outline: 3px solid #a4ffc8; outline-offset: 3px; }
+.hn-chat-launcher-icon { position: absolute; display: grid; place-items: center; transition: transform .3s ease, opacity .3s ease; }
+.hn-chat-launcher-icon svg { width: 28px; height: 28px; }
+.hn-chat-launcher-close { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.hn-chat-widget.is-open .hn-chat-launcher-open { opacity: 0; transform: rotate(90deg) scale(.6); }
+.hn-chat-widget.is-open .hn-chat-launcher-close { opacity: 1; transform: none; }
+.hn-chat-widget.is-open .hn-chat-launcher::before { display: none; }
+.hn-chat-launcher-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid #0b120e;
+    background: #ef3b42;
+    color: #fff;
+    font: 800 11px/1 system-ui, sans-serif;
+}
+.hn-chat-widget.is-seen .hn-chat-launcher-dot { display: none; }
+@keyframes hn-chat-ring {
+    0% { transform: scale(1); opacity: .9; }
+    80%, 100% { transform: scale(1.45); opacity: 0; }
+}
+
+/* lời chào nhỏ cạnh nút */
+.hn-chat-hint {
+    position: absolute;
+    right: 72px;
+    bottom: 12px;
+    padding: 9px 14px;
+    border-radius: 14px 14px 4px 14px;
+    background: #f3f8f5;
+    color: #0d1f17;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .35);
+    opacity: 0;
+    transform: translateX(8px);
+    pointer-events: none;
+    transition: opacity .35s ease, transform .35s ease;
+}
+.hn-chat-widget.show-hint:not(.is-open):not(.is-seen) .hn-chat-hint { opacity: 1; transform: none; }
+
+/* ---------- Khung chat ---------- */
+#bc-support-widget .hn-chat {
+    position: absolute;
+    right: 0;
+    bottom: 76px;
+    display: flex;
+    flex-direction: column;
+    width: min(380px, calc(100vw - 24px));
+    height: min(600px, calc(100dvh - 110px));
+    overflow: hidden;
+    border: 1px solid rgba(159, 187, 170, .18);
+    border-radius: 22px;
+    background: #0c1310;
+    color: #e6eee9;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+    transform-origin: bottom right;
+    animation: hn-chat-in .32s cubic-bezier(.2, .9, .25, 1.1);
+}
+#bc-support-widget .hn-chat[hidden] { display: none !important; }
+@keyframes hn-chat-in {
+    from { opacity: 0; transform: translateY(14px) scale(.94); }
+    to   { opacity: 1; transform: none; }
+}
+
+.hn-chat-head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px 18px;
+    background:
+        radial-gradient(120% 140% at 0% 0%, rgba(22, 223, 160, .28), transparent 55%),
+        linear-gradient(135deg, #10241b, #0c1611);
+    border-bottom: 1px solid rgba(159, 187, 170, .12);
+}
+.hn-chat-avatar {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #1b2a22, #0a110d);
+    border: 1px solid rgba(214, 180, 106, .45);
+}
+.hn-chat-avatar img { width: 34px; height: 34px; object-fit: contain; }
+.hn-chat-brand { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.hn-chat-brand strong { font-size: 16px; font-weight: 850; letter-spacing: .01em; color: #fff; }
+.hn-chat-brand small { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9fb3a8; }
+.hn-chat-brand i {
+    width: 8px; height: 8px; border-radius: 50%; background: #16dfa0;
+    box-shadow: 0 0 0 3px rgba(22, 223, 160, .2);
+}
+.hn-chat-close {
+    display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+    border: 1px solid rgba(255, 255, 255, .1); border-radius: 10px;
+    background: rgba(255, 255, 255, .04); color: #cfdbd4; cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+}
+.hn-chat-close svg { width: 16px; height: 16px; }
+.hn-chat-close:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+/* ---------- Nội dung hội thoại ---------- */
+.hn-chat-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 14px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(159, 187, 170, .25) transparent;
+}
+.hn-chat-msg {
+    align-self: flex-start;
+    max-width: 86%;
+    padding: 10px 13px;
+    border-radius: 4px 16px 16px 16px;
+    background: #16211c;
+    border: 1px solid rgba(159, 187, 170, .12);
+    color: #e3ece7;
+    font-size: 14px;
+    line-height: 1.5;
+    animation: hn-msg-in .28s ease both;
+    white-space: pre-line;
+}
+.hn-chat-msg b { color: #16dfa0; }
+.hn-chat-msg.is-user {
+    align-self: flex-end;
+    border-radius: 16px 4px 16px 16px;
+    border-color: transparent;
+    background: #16dfa0;
+    color: #06271d;
+    font-weight: 600;
+}
+.hn-chat-msg a.hn-chat-cta {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+    padding: 7px 12px; border-radius: 10px;
+    background: rgba(22, 223, 160, .14); color: #16dfa0 !important;
+    font-size: 13px; font-weight: 800; text-decoration: none;
+}
+.hn-chat-msg a.hn-chat-cta:hover { background: rgba(22, 223, 160, .24); }
+@keyframes hn-msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.hn-chat-typing { display: inline-flex; gap: 4px; padding: 13px 14px; }
+.hn-chat-typing i { width: 6px; height: 6px; border-radius: 50%; background: #8fa79a; animation: hn-typing 1s infinite; }
+.hn-chat-typing i:nth-child(2) { animation-delay: .15s; }
+.hn-chat-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes hn-typing { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+/* chọn sàn */
+.hn-chat-brokers { display: flex; flex-wrap: wrap; gap: 7px; }
+.hn-chat-broker {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 11px 5px 5px;
+    border: 1px solid color-mix(in srgb, var(--hn-brand) 35%, rgba(159, 187, 170, .18));
+    border-radius: 999px;
+    background: #111a16; color: #e6eee9;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.hn-chat-broker img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; background: #fff; }
+.hn-chat-broker:hover {
+    transform: translateY(-2px);
+    border-color: var(--hn-brand);
+    background: color-mix(in srgb, var(--hn-brand) 12%, #111a16);
+}
+
+/* chủ đề nhanh */
+.hn-chat-topics { display: flex; flex-wrap: wrap; gap: 7px; }
+.hn-chat-topics button {
+    padding: 8px 12px;
+    border: 1px solid rgba(22, 223, 160, .35);
+    border-radius: 12px;
+    background: rgba(22, 223, 160, .06);
+    color: #bff5df;
+    font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+.hn-chat-topics button:hover { background: #16dfa0; color: #06271d; transform: translateY(-1px); }
+
+/* ---------- Ô nhập ---------- */
+.hn-chat-compose {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 12px 10px;
+    padding: 6px 6px 6px 14px;
+    border: 1px solid rgba(159, 187, 170, .2);
+    border-radius: 16px;
+    background: #111a16;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+.hn-chat-compose:focus-within { border-color: rgba(22, 223, 160, .6); box-shadow: 0 0 0 3px rgba(22, 223, 160, .12); }
+.hn-chat-compose input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+    color: #eef4f0; font-size: 14px;
+}
+.hn-chat-compose input::placeholder { color: #71857a; }
+.hn-chat-compose button {
+    display: grid; place-items: center; flex: none; width: 38px; height: 38px; padding: 0;
+    border: 0; border-radius: 12px; background: #16dfa0; color: #06271d; cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+.hn-chat-compose button svg { width: 18px; height: 18px; }
+.hn-chat-compose button:hover { background: #42eab2; transform: scale(1.05); }
+
+/* ---------- Kênh liên hệ ---------- */
+.hn-chat-foot {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px 14px;
+    border-top: 1px solid rgba(159, 187, 170, .1);
+}
+.hn-chat-foot > span { flex: 1; font-size: 12px; color: #8ea398; font-weight: 600; }
+.hn-chat-channel {
+    display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 12px; color: #fff !important; text-decoration: none;
+    transition: transform .2s ease, filter .2s ease;
+}
+.hn-chat-channel svg { width: 20px; height: 20px; }
+.hn-chat-channel b { font-size: 10.5px; font-weight: 900; letter-spacing: -.02em; }
+.hn-chat-channel:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.hn-chat-channel.bc-support-zalo { background: #0068ff; }
+.hn-chat-channel.bc-support-whatsapp { background: #25d366; }
+.hn-chat-channel.bc-support-telegram { background: #229ed9; }
+
+@media (max-width: 520px) {
+    #bc-support-widget.hn-chat-widget { right: 14px !important; bottom: 14px !important; }
+    #bc-support-widget .hn-chat { right: -2px; width: calc(100vw - 24px); height: min(560px, calc(100dvh - 96px)); bottom: 72px; }
+    .hn-chat-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    #bc-support-widget .hn-chat-launcher::before, .hn-chat-typing i { animation: none; }
+    #bc-support-widget .hn-chat, .hn-chat-msg { animation: none; }
+}
+
+/* ==========================================================================
+   Thông báo "vừa nhận hoàn phí" (ví dụ minh hoạ) — góc dưới bên trái
+   ========================================================================== */
+html body #bc-activity-toast.hn-toast {
+    position: fixed !important;
+    left: 20px !important;
+    right: auto !important;
+    bottom: 20px !important;
+    z-index: 2147482000 !important;
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    width: min(340px, calc(100vw - 110px));
+    padding: 12px 34px 14px 12px;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--hn-brand, #16dfa0) 40%, rgba(159, 187, 170, .2)) !important;
+    border-radius: 16px !important;
+    background:
+        radial-gradient(120% 120% at 0% 0%, color-mix(in srgb, var(--hn-brand, #16dfa0) 16%, transparent), transparent 60%),
+        rgba(12, 19, 16, .96) !important;
+    color: #e6eee9 !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .5) !important;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(18px) scale(.97);
+    transition: opacity .35s ease, transform .45s cubic-bezier(.2, .9, .25, 1.15), border-color .3s ease !important;
+}
+html body #bc-activity-toast.hn-toast[hidden] { display: none !important; }
+html body #bc-activity-toast.hn-toast.is-visible { opacity: 1; transform: none; }
+
+.hn-toast-logo { position: relative; flex: none; width: 42px; height: 42px; }
+.hn-toast-logo img {
+    width: 42px; height: 42px; border-radius: 12px; object-fit: cover; background: #fff;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--hn-brand, #16dfa0) 55%, transparent);
+}
+/* dấu tick xanh "đã nhận" */
+.hn-toast-logo::after {
+    content: "✓";
+    position: absolute; right: -5px; bottom: -5px;
+    display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+    background: #16dfa0; color: #06271d; border: 2px solid #0c1310;
+    font: 900 10px/1 system-ui, sans-serif;
+}
+.hn-toast-copy { display: grid; gap: 2px; min-width: 0; }
+.hn-toast-label {
+    display: flex; align-items: center; gap: 6px;
+    color: #16dfa0; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+}
+.hn-toast-label i { width: 6px; height: 6px; border-radius: 50%; background: #16dfa0; animation: hn-toast-pulse 1.4s ease-in-out infinite; }
+.hn-toast-message { color: #f1f6f3; font-size: 13.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hn-toast-message b { color: #16dfa0; font-weight: 900; }
+.hn-toast-copy small { color: #8ea398; font-size: 11px; }
+#bc-activity-toast .bc-activity-toast-close {
+    position: absolute; top: 6px; right: 8px;
+    width: 24px; height: 24px; padding: 0; border: 0; border-radius: 8px;
+    background: transparent; color: #8ea398; font-size: 18px; line-height: 1; cursor: pointer;
+}
+#bc-activity-toast .bc-activity-toast-close:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+/* thanh đếm thời gian hiển thị */
+.hn-toast-bar {
+    position: absolute; left: 0; bottom: 0; height: 3px; width: 100%;
+    background: var(--hn-brand, #16dfa0);
+    transform-origin: left; transform: scaleX(0);
+}
+#bc-activity-toast.is-visible .hn-toast-bar { animation: hn-toast-bar 5.2s linear forwards; }
+@keyframes hn-toast-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes hn-toast-pulse { 50% { opacity: .35; } }
+
+@media (max-width: 520px) {
+    html body #bc-activity-toast.hn-toast { left: 12px !important; bottom: 14px !important; width: calc(100vw - 96px); padding: 10px 30px 12px 10px; }
+    .hn-toast-logo, .hn-toast-logo img { width: 36px; height: 36px; }
+    .hn-toast-message { font-size: 12.5px; }
+}
+/* ẩn thông báo khi khung chat đang mở trên điện thoại để không chồng nhau */
+@media (max-width: 520px) {
+    body:has(#bc-support-widget.is-open) #bc-activity-toast { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html body #bc-activity-toast.hn-toast { transition: opacity .2s ease !important; transform: none; }
+    .hn-toast-bar, .hn-toast-label i { animation: none !important; }
+}
+@media (max-width: 520px) { .hn-toast-message { white-space: normal; } }

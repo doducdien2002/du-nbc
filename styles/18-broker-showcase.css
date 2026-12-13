@@ -1,0 +1,833 @@
+/* ==========================================================================
+   18 — Broker showcase: nhận diện màu thương hiệu cho 5 sàn đang hoàn phí
+   Exness · GTCFX · VT Markets · Vantage · FPG
+   Nạp sau cùng để ghi đè các lớp theme trước.
+   ========================================================================== */
+
+:root {
+    --hn-exness: #ffde02;
+    --hn-gtcfx: #3b82f6;
+    --hn-vtmarkets: #22d3ee;
+    --hn-vantage: #f26b3a;
+    --hn-fpg: #ef3b42;
+}
+
+[data-broker="exness"]    { --hn-brand: var(--hn-exness); }
+[data-broker="gtcfx"]     { --hn-brand: var(--hn-gtcfx); }
+[data-broker="vtmarkets"] { --hn-brand: var(--hn-vtmarkets); }
+[data-broker="vantage"]   { --hn-brand: var(--hn-vantage); }
+[data-broker="fpg"]       { --hn-brand: var(--hn-fpg); }
+
+/* ---------- Hero: dải logo 5 sàn ---------- */
+#bc-home-hero a.hn-broker-eyebrow {
+    display: inline-flex !important;
+    align-items: center;
+    gap: .7rem;
+    max-width: 100%;
+    padding: .38rem .95rem .38rem .55rem !important;
+    border-radius: 999px !important;
+    text-decoration: none;
+    color: #d5e1da !important;
+    background: rgba(22, 223, 160, .065) !important;
+    background-image: none !important;
+    border: 1px solid rgba(22, 223, 160, .22) !important;
+    box-shadow: none !important;
+    transition: border-color .25s ease, background-color .25s ease, transform .25s ease;
+}
+#bc-home-hero a.hn-broker-eyebrow:hover {
+    border-color: rgba(22, 223, 160, .45) !important;
+    background: rgba(22, 223, 160, .1) !important;
+    transform: translateY(-1px);
+}
+.hn-logo-stack { display: inline-flex; flex: none; }
+.hn-logo-stack img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0b120e;
+    background: #fff;
+    margin-left: -8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), margin .3s ease;
+}
+.hn-logo-stack img:first-child { margin-left: 0; }
+.hn-broker-eyebrow:hover .hn-logo-stack img { margin-left: -2px; }
+.hn-broker-eyebrow:hover .hn-logo-stack img:first-child { margin-left: 0; }
+.hn-logo-stack img:hover { transform: translateY(-3px) scale(1.12); position: relative; z-index: 2; }
+.hn-eyebrow-text {
+    font-size: .78rem;
+    line-height: 1.25;
+    letter-spacing: .01em;
+    color: #b9c9bf;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.hn-eyebrow-text b { color: #16dfa0; font-weight: 800; margin-right: .3rem; }
+@media (max-width: 520px) {
+    .hn-eyebrow-text { font-size: .74rem; }
+    .hn-eyebrow-names { display: none; }
+}
+
+/* ---------- Hero: logo sàn bay quanh máy tính bảng ---------- */
+.bc-home-hero-art { position: relative; }
+.hn-float-logos { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.hn-float {
+    position: absolute;
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid color-mix(in srgb, var(--hn-brand) 55%, transparent);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .45), 0 0 26px color-mix(in srgb, var(--hn-brand) 35%, transparent);
+    animation: hn-float 7s ease-in-out infinite;
+}
+.hn-float img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hn-float-1 { top: 6%;  left: 2%;   animation-delay: 0s; }
+.hn-float-2 { top: 30%; right: -1%; animation-delay: -1.4s; width: 48px; height: 48px; }
+.hn-float-3 { bottom: 26%; left: -2%; animation-delay: -2.8s; width: 46px; height: 46px; }
+.hn-float-4 { bottom: 6%; right: 6%; animation-delay: -4.2s; }
+.hn-float-5 { top: -2%; right: 20%; animation-delay: -5.6s; width: 42px; height: 42px; }
+@keyframes hn-float {
+    0%, 100% { transform: translate3d(0, 0, 0) rotate(-4deg); }
+    50%      { transform: translate3d(0, -12px, 0) rotate(4deg); }
+}
+@media (max-width: 1023px) { .hn-float-logos { display: none; } }
+
+/* ---------- Thẻ sàn: màu thương hiệu + ánh sáng theo chuột ---------- */
+#exchanges .partner-card { --mx: 50%; --my: 0%; }
+#exchanges .partner-card .partner-card-shell {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--hn-brand) 22%, rgba(159, 187, 170, .14)) !important;
+    background:
+        radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--hn-brand) 13%, transparent), transparent 60%),
+        #0e1612 !important;
+    transition: transform .35s cubic-bezier(.2, .8, .2, 1), border-color .3s ease, box-shadow .35s ease !important;
+}
+/* vạch màu sàn ở mép trên */
+#exchanges .partner-card .partner-card-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--hn-brand), color-mix(in srgb, var(--hn-brand) 10%, transparent));
+    z-index: 1;
+}
+/* ánh sáng chạy theo con trỏ */
+#exchanges .partner-card .partner-card-shell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(260px circle at var(--mx) var(--my), color-mix(in srgb, var(--hn-brand) 16%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity .3s ease;
+    pointer-events: none;
+    z-index: -1;
+}
+#exchanges .partner-card:hover .partner-card-shell {
+    transform: translateY(-5px);
+    border-color: color-mix(in srgb, var(--hn-brand) 60%, transparent) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .35), 0 0 0 1px color-mix(in srgb, var(--hn-brand) 25%, transparent), 0 10px 44px color-mix(in srgb, var(--hn-brand) 22%, transparent) !important;
+}
+#exchanges .partner-card:hover .partner-card-shell::after { opacity: 1; }
+
+/* logo trong thẻ: viền màu sàn + vệt sáng lướt qua */
+#exchanges .partner-logo-box {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px !important;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--hn-brand) 45%, transparent), 0 6px 18px color-mix(in srgb, var(--hn-brand) 22%, transparent) !important;
+}
+#exchanges .partner-logo-box img { border-radius: 14px; }
+#exchanges .partner-logo-box::after {
+    content: "";
+    position: absolute;
+    inset: -40%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, .55) 50%, transparent 60%);
+    transform: translateX(-120%);
+    pointer-events: none;
+}
+#exchanges .partner-card:hover .partner-logo-box::after { animation: hn-shine .9s ease forwards; }
+@keyframes hn-shine { to { transform: translateX(120%); } }
+
+/* căn phần hoàn phí + nút xuống đáy để 5 thẻ thẳng hàng */
+@media (min-width: 821px) {
+    #exchanges .partner-card .partner-cashback { margin-top: auto !important; }
+    #exchanges .partner-card .partner-cta { margin-top: .75rem !important; }
+}
+#exchanges .partner-card .partner-rows { margin-bottom: .75rem; }
+
+#exchanges .partner-card .partner-cashback strong {
+    text-shadow: 0 0 18px rgba(22, 223, 160, .35);
+}
+
+/* Bố cục gọn khi 5 thẻ nằm trên một hàng */
+@media (min-width: 1200px) {
+    #exchanges .partner-card .partner-head { gap: .65rem !important; align-items: center !important; }
+    #exchanges .partner-card .partner-title h3 {
+        font-size: 1.02rem !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    #exchanges .partner-card .partner-title p {
+        display: flex !important;
+        flex-direction: column;
+        gap: 1px;
+        font-size: .68rem !important;
+        line-height: 1.35 !important;
+    }
+    #exchanges .partner-card .partner-title p > span:nth-child(2) { display: none !important; }
+    #exchanges .partner-card .partner-title p > span { white-space: nowrap; }
+    #exchanges .partner-card .partner-row-value { text-align: right; }
+}
+
+/* ---------- Băng logo: phát sáng theo màu sàn ---------- */
+.bc-broker-marquee-item[data-broker] {
+    transition: transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s ease, border-color .3s ease !important;
+}
+.bc-broker-marquee-item[data-broker]:hover {
+    transform: translateY(-4px) scale(1.03);
+    border-color: color-mix(in srgb, var(--hn-brand) 70%, transparent) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .35), 0 0 28px color-mix(in srgb, var(--hn-brand) 40%, transparent) !important;
+}
+.bc-broker-marquee:hover .bc-broker-marquee-track { animation-play-state: paused; }
+
+/* ---------- Bảng tra cứu: vạch màu sàn ---------- */
+#bk-arc-table .bk-arc-row[data-broker] > td:first-child { position: relative; }
+#bk-arc-table .bk-arc-row[data-broker] > td:first-child::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--hn-brand);
+    box-shadow: 0 0 12px var(--hn-brand);
+}
+#bk-arc-table .bk-arc-row[data-broker] { transition: background-color .25s ease; }
+#bk-arc-table .bk-arc-row[data-broker]:hover { background: color-mix(in srgb, var(--hn-brand) 7%, transparent) !important; }
+#bk-arc-table .bk-arc-row[data-broker] .bk-arc-logo {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--hn-brand) 40%, transparent);
+    border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hn-float, #exchanges .partner-card:hover .partner-logo-box::after { animation: none !important; }
+    #exchanges .partner-card:hover .partner-card-shell,
+    .bc-broker-marquee-item[data-broker]:hover { transform: none !important; }
+}
+
+/* khung trong giãn hết chiều cao thẻ để phần cuối thẳng hàng */
+#exchanges .partner-card { display: flex !important; }
+#exchanges .partner-card .partner-card-shell { flex: 1 1 auto; display: flex !important; flex-direction: column !important; }
+
+/* mobile/tablet dọc: mỗi thẻ cao theo nội dung, không kéo giãn bằng thẻ cao nhất */
+@media (max-width: 820px) {
+    #exchanges .partner-grid { grid-auto-rows: auto !important; align-items: start !important; }
+    #exchanges .partner-card .partner-cta,
+    #exchanges .partner-card .partner-cashback { margin-top: .75rem !important; }
+}
+@media (max-width: 820px) {
+    #exchanges .partner-card,
+    #exchanges .partner-card .partner-card-shell { min-height: 0 !important; height: auto !important; }
+}
+
+/* ==========================================================================
+   Luồng hoàn phí 4 bước: lần lượt sáng từng bước, đồng xu chạy theo tiến trình
+   ========================================================================== */
+/* bỏ khung nền tối thừa ở bước 4 */
+#commission-flow .bc-commission-flow-step--final .bc-commission-flow-card { background: transparent !important; }
+
+#commission-flow .bc-commission-flow-step {
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), border-color .45s ease, box-shadow .45s ease, background .45s ease !important;
+}
+#commission-flow .bc-commission-art,
+#commission-flow .bc-commission-art-number,
+#commission-flow .bc-commission-flow-kicker { transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s ease, color .45s ease; }
+
+/* bước đang sáng */
+#commission-flow .bc-commission-flow-step.is-active {
+    transform: translateY(-6px);
+    border-color: rgba(75, 235, 172, .7) !important;
+    background:
+        radial-gradient(120% 60% at 50% 0%, rgba(22, 223, 160, .16), transparent 65%),
+        linear-gradient(165deg, #15221b, #101713 76%) !important;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, .3), 0 0 0 1px rgba(75, 235, 172, .25), 0 0 46px rgba(22, 223, 160, .2) !important;
+}
+#commission-flow .bc-commission-flow-step.is-active .bc-commission-art {
+    transform: scale(1.06);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, .25), 0 0 0 4px rgba(22, 223, 160, .35), 0 0 36px rgba(22, 223, 160, .45), inset 0 2px 5px rgba(255, 255, 255, .7);
+}
+#commission-flow .bc-commission-flow-step.is-active .bc-commission-art-number {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px rgba(85, 234, 176, .25), 0 0 18px rgba(85, 234, 176, .8);
+}
+#commission-flow .bc-commission-flow-step.is-active .bc-commission-flow-kicker { color: #9bffd3; }
+/* bước đã đi qua: viền xanh nhẹ */
+#commission-flow .bc-commission-flow-step.is-done { border-color: rgba(75, 235, 172, .34) !important; }
+
+/* logo 5 sàn ở bước "Sàn đối soát" */
+.hn-flow-brokers { display: flex; justify-content: center; margin-top: 12px; }
+.hn-flow-brokers img {
+    width: 24px; height: 24px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #121c16; background: #fff; margin-left: -6px;
+    transition: transform .3s ease, margin .3s ease;
+}
+.hn-flow-brokers img:first-child { margin-left: 0; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-brokers img,
+#commission-flow .bc-commission-flow-step:hover .hn-flow-brokers img { margin-left: 2px; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-brokers img:first-child { margin-left: 0; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-brokers img { animation: hn-hop .5s ease both; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-brokers img:nth-child(2) { animation-delay: .08s; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-brokers img:nth-child(3) { animation-delay: .16s; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-brokers img:nth-child(4) { animation-delay: .24s; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-brokers img:nth-child(5) { animation-delay: .32s; }
+@keyframes hn-hop { 40% { transform: translateY(-6px); } }
+
+/* đồng xu bay lên ở bước 4 */
+.hn-flow-coins { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+.hn-flow-coins i {
+    position: absolute; bottom: 30%; left: 50%;
+    display: grid; place-items: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    font: 800 12px/1 system-ui, sans-serif; font-style: normal; color: #7a5410;
+    background: radial-gradient(circle at 35% 30%, #fff3bf, #f5c94e 55%, #d99a1e);
+    box-shadow: 0 0 12px rgba(245, 201, 78, .8);
+    opacity: 0;
+}
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-coins i { animation: hn-coin-up 1.5s ease-out infinite; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-coins i:nth-child(2) { animation-delay: .45s; margin-left: -34px; }
+#commission-flow .bc-commission-flow-step.is-active .hn-flow-coins i:nth-child(3) { animation-delay: .9s; margin-left: 22px; }
+@keyframes hn-coin-up {
+    0%   { opacity: 0; transform: translate(-50%, 10px) scale(.6); }
+    20%  { opacity: 1; }
+    100% { opacity: 0; transform: translate(-50%, -78px) scale(1) rotate(20deg); }
+}
+
+/* thanh tiến trình + đồng xu chạy */
+.hn-flow-progress {
+    position: relative; display: flex; justify-content: space-between;
+    height: 4px; margin: 26px 12.5% 0; border-radius: 4px;
+    background: rgba(159, 187, 170, .16);
+}
+.hn-flow-progress > i {
+    position: relative; top: -5px; width: 14px; height: 14px; margin: 0 -7px;
+    border-radius: 50%; background: #17241d; border: 2px solid rgba(159, 187, 170, .35);
+    transition: background .4s ease, border-color .4s ease, box-shadow .4s ease; z-index: 1;
+}
+.hn-flow-progress > i.is-on { background: #16dfa0; border-color: #a4ffc8; box-shadow: 0 0 12px rgba(22, 223, 160, .9); }
+.hn-flow-progress-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 0;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #0fb985, #41f5b2);
+    box-shadow: 0 0 14px rgba(65, 245, 178, .7);
+    transition: width .9s cubic-bezier(.65, 0, .35, 1);
+}
+.hn-flow-progress-coin {
+    position: absolute; right: -13px; top: 50%; transform: translateY(-50%);
+    display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+    font: 900 13px/1 system-ui, sans-serif; color: #7a5410; z-index: 2;
+    background: radial-gradient(circle at 35% 30%, #fff3bf, #f5c94e 55%, #d99a1e);
+    box-shadow: 0 0 0 3px rgba(245, 201, 78, .25), 0 0 18px rgba(245, 201, 78, .85);
+    animation: hn-coin-spin 2.4s ease-in-out infinite;
+}
+@keyframes hn-coin-spin { 0%, 100% { transform: translateY(-50%) rotateY(0); } 50% { transform: translateY(-50%) rotateY(180deg); } }
+@media (max-width: 800px) { .hn-flow-progress { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    #commission-flow .bc-commission-flow-step.is-active { transform: none; }
+    .hn-flow-coins i, .hn-flow-progress-coin, #commission-flow .hn-flow-brokers img { animation: none !important; }
+}
+
+/* ==========================================================================
+   Máy tính bảng 3D ở hero: thân nhôm dày thật (xếp lớp theo trục Z),
+   viền vát bóng, kính phản chiếu, nghiêng theo chuột
+   ========================================================================== */
+.bc-home-hero-art { perspective: 1700px; perspective-origin: 50% 40%; }
+.bc-home-hero-art > .bc-home-hero-ipad,
+.bc-home-hero-art > .bc-home-hero-ipad:hover {
+    --rx: 6deg;
+    --ry: -13deg;
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) translateZ(0) !important;
+    transform-style: preserve-3d !important;
+    transition: transform .6s cubic-bezier(.2, .8, .2, 1) !important;
+    border-color: rgba(205, 214, 208, .42) !important;
+    background:
+        linear-gradient(150deg, rgba(255, 255, 255, .07), transparent 22%, transparent 78%, rgba(255, 255, 255, .05)),
+        linear-gradient(150deg, #2a2f2c 0%, #1b1f1d 20%, #121513 55%, #1a1e1b 85%, #262b28 100%) !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, .55),
+        inset 0 1.5px 0 rgba(255, 255, 255, .22),
+        inset 1.5px 0 0 rgba(255, 255, 255, .08),
+        inset 0 -2px 3px rgba(0, 0, 0, .6) !important;
+}
+.bc-home-hero-art > .bc-home-hero-ipad.hn-is-tracking { transition: transform .12s linear !important; }
+
+/* các lớp tạo độ dày thân máy */
+.hn-ipad-slice {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    backface-visibility: hidden;
+}
+.hn-ipad-back {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(150deg, #3a403c, #141715);
+    transform: translateZ(-13px);
+    box-shadow: 0 40px 70px rgba(0, 0, 0, .55), 0 12px 22px rgba(0, 0, 0, .4);
+}
+/* nút cạnh nằm giữa độ dày thân máy */
+.bc-home-hero-art .bc-home-hero-ipad-side-control { transform: translateZ(-6px); }
+.bc-home-hero-art .bc-home-hero-ipad-side-control--right {
+    right: -4px !important; width: 5px !important;
+    background: linear-gradient(90deg, #1a1d1b, #7c837f 60%, #3c423e) !important;
+}
+
+/* kính phản chiếu ánh sáng chạy theo góc nghiêng */
+.hn-ipad-glare {
+    position: absolute;
+    z-index: 6;
+    top: 24px; right: 17px; bottom: 62px; left: 17px;
+    border-radius: 26px;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at var(--gx, 30%) var(--gy, 15%), rgba(255, 255, 255, .10), transparent 42%),
+        linear-gradient(118deg, transparent 30%, rgba(255, 255, 255, .045) 38%, transparent 46%);
+    mix-blend-mode: screen;
+    transform: translateZ(.5px);
+}
+
+/* bóng đổ dưới mặt bàn */
+.hn-ipad-ground {
+    position: absolute;
+    left: 14%; right: 14%; bottom: -26px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, .6), rgba(0, 0, 0, .25) 55%, transparent);
+    filter: blur(6px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+@media (max-width: 1023px) {
+    .bc-home-hero-art > .bc-home-hero-ipad,
+    .bc-home-hero-art > .bc-home-hero-ipad:hover { --rx: 5deg; --ry: -5deg; }
+}
+@media (max-width: 680px) {
+    .bc-home-hero-art > .bc-home-hero-ipad,
+    .bc-home-hero-art > .bc-home-hero-ipad:hover { --rx: 4deg; --ry: 0deg; }
+    .hn-ipad-glare { right: 12px; left: 12px; bottom: 60px; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bc-home-hero-art > .bc-home-hero-ipad { transition: none !important; }
+}
+
+/* ---------- Bản sáng: thân nhôm bạc + màn hình phát sáng mint ---------- */
+/* mặt trước: viền kính đen bóng, khung nhôm bạc bao ngoài */
+.bc-home-hero-art > .bc-home-hero-ipad,
+.bc-home-hero-art > .bc-home-hero-ipad:hover {
+    border: 3px solid transparent !important;
+    background:
+        linear-gradient(160deg, #1b2420 0%, #0d1311 45%, #121a16 100%) padding-box,
+        linear-gradient(135deg, #ffffff 0%, #c9d2d6 18%, #8e999e 40%, #e9eef0 58%, #9aa5aa 80%, #f4f7f8 100%) border-box !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, .08),
+        inset 0 2px 0 rgba(255, 255, 255, .12),
+        0 0 0 1px rgba(255, 255, 255, .25),
+        0 0 60px rgba(22, 223, 160, .28),
+        0 0 140px rgba(22, 223, 160, .14) !important;
+}
+.hn-ipad-slice, .hn-ipad-back { inset: -3px; }
+.hn-ipad-back {
+    background: linear-gradient(150deg, #e7ecee, #8f9a9f 55%, #5f696d) !important;
+    box-shadow: 0 46px 80px rgba(0, 0, 0, .5), 0 14px 24px rgba(0, 0, 0, .35), 0 0 90px rgba(22, 223, 160, .25) !important;
+}
+.bc-home-hero-art .bc-home-hero-ipad-side-control {
+    background: linear-gradient(90deg, #8c979c, #f1f4f5 55%, #a3adb1) !important;
+    border-color: rgba(255, 255, 255, .5) !important;
+}
+/* camera + nút home ánh kim */
+.bc-home-hero-art > .bc-home-hero-ipad::after {
+    border-color: rgba(220, 230, 234, .55) !important;
+    background: radial-gradient(circle, #0e1412 0 30%, #b8c3c7 33% 37%, #1a2220 41%) !important;
+}
+
+/* màn hình sáng hơn, có ánh mint từ trên xuống */
+.bc-home-hero-art .bc-home-hero-flip-stage {
+    border-color: rgba(120, 255, 205, .28) !important;
+    background: linear-gradient(160deg, #0d1814, #0a120f) !important;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .6), 0 0 26px rgba(22, 223, 160, .22) !important;
+}
+.bc-home-hero-art .bc-home-hero-card-face {
+    background:
+        radial-gradient(120% 55% at 50% 0%, rgba(22, 223, 160, .17), transparent 60%),
+        radial-gradient(80% 50% at 100% 100%, rgba(56, 189, 248, .10), transparent 60%),
+        linear-gradient(165deg, #14231d, #0f1a16) !important;
+}
+.hn-ipad-glare {
+    background:
+        radial-gradient(circle at var(--gx, 30%) var(--gy, 15%), rgba(255, 255, 255, .16), transparent 45%),
+        linear-gradient(118deg, transparent 28%, rgba(255, 255, 255, .08) 36%, transparent 45%) !important;
+}
+
+/* quầng sáng phía sau máy */
+.hn-ipad-backlight {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 118%; aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 40% 40%, rgba(22, 223, 160, .38), transparent 46%),
+        radial-gradient(circle at 66% 64%, rgba(56, 189, 248, .26), transparent 48%),
+        radial-gradient(circle at 30% 75%, rgba(255, 222, 2, .10), transparent 40%);
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: 0;
+    animation: hn-backlight 9s ease-in-out infinite alternate;
+}
+@keyframes hn-backlight {
+    from { transform: translate(-50%, -50%) scale(.95) rotate(0deg); opacity: .85; }
+    to   { transform: translate(-50%, -50%) scale(1.06) rotate(25deg); opacity: 1; }
+}
+.hn-ipad-ground {
+    background: radial-gradient(closest-side, rgba(22, 223, 160, .35), rgba(0, 0, 0, .4) 45%, transparent) !important;
+}
+@media (prefers-reduced-motion: reduce) { .hn-ipad-backlight { animation: none; } }
+
+/* ---------- Chỉnh cho giống máy thật: góc nghiêng nhẹ, khung bạc mảnh, cạnh tối ---------- */
+.bc-home-hero-art > .bc-home-hero-ipad,
+.bc-home-hero-art > .bc-home-hero-ipad:hover {
+    --rx: 3deg;
+    --ry: -7deg;
+    border-width: 2px !important;
+    background:
+        linear-gradient(160deg, #1b2420 0%, #0d1311 45%, #121a16 100%) padding-box,
+        linear-gradient(145deg, #e6ecee 0%, #9aa5aa 22%, #5d676b 50%, #8d989d 78%, #d3dadd 100%) border-box !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(0, 0, 0, .7),
+        inset 0 1px 0 2px rgba(255, 255, 255, .04),
+        0 0 50px rgba(22, 223, 160, .22),
+        0 0 120px rgba(22, 223, 160, .10) !important;
+}
+.hn-ipad-slice, .hn-ipad-back { inset: -2px; }
+.hn-ipad-back {
+    transform: translateZ(-9px) !important;
+    background: linear-gradient(150deg, #4a5357, #23292b) !important;
+    box-shadow: 0 40px 70px rgba(0, 0, 0, .55), 0 12px 22px rgba(0, 0, 0, .4), 0 0 70px rgba(22, 223, 160, .18) !important;
+}
+.bc-home-hero-art .bc-home-hero-ipad-side-control { transform: translateZ(-4px); background: linear-gradient(90deg, #3c4447, #9aa4a8 55%, #4d5659) !important; border-color: rgba(255, 255, 255, .2) !important; }
+@media (max-width: 1023px) {
+    .bc-home-hero-art > .bc-home-hero-ipad,
+    .bc-home-hero-art > .bc-home-hero-ipad:hover { --rx: 3deg; --ry: -3deg; }
+}
+@media (max-width: 680px) {
+    .bc-home-hero-art > .bc-home-hero-ipad,
+    .bc-home-hero-art > .bc-home-hero-ipad:hover { --rx: 2deg; --ry: 0deg; }
+}
+
+/* ==========================================================================
+   Nút đồng bộ toàn trang: 1 kiểu chính (mint) + 1 kiểu phụ (viền tối)
+   ========================================================================== */
+:root {
+    --hn-btn-primary: #16dfa0;
+    --hn-btn-primary-hover: #42eab2;
+    --hn-btn-primary-text: #06271d;
+    --hn-btn-radius: 12px;
+}
+html body main > section:first-of-type a[href="#exchanges"]:not(.hn-broker-eyebrow),
+html body a[data-scroll-link].bg-gradient-to-r,
+html body .partner-btn--primary:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*),
+html body .bk-btn:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*),
+html body .bk-arc-cta-main:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*),
+html body .bk-arc-go:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*),
+html body .vrpop-cta:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*) {
+    color: var(--hn-btn-primary-text) !important;
+    background: var(--hn-btn-primary) !important;
+    background-image: none !important;
+    border: 1px solid transparent !important;
+    border-radius: var(--hn-btn-radius) !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+    box-shadow: 0 8px 22px rgba(22, 223, 160, .22), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+    transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease !important;
+}
+html body main > section:first-of-type a[href="#exchanges"]:not(.hn-broker-eyebrow):hover,
+html body a[data-scroll-link].bg-gradient-to-r:hover,
+html body .partner-btn--primary:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*):hover,
+html body .bk-btn:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*):hover,
+html body .bk-arc-cta-main:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*):hover,
+html body .bk-arc-go:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*):hover,
+html body .vrpop-cta:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*):hover {
+    color: var(--hn-btn-primary-text) !important;
+    background: var(--hn-btn-primary-hover) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(22, 223, 160, .32), inset 0 1px 0 rgba(255, 255, 255, .4) !important;
+}
+html body .bk-arc-go *, html body .bk-btn *, html body .bk-arc-cta-main * { color: inherit !important; }
+
+/* nút phụ */
+html body main > section:first-of-type a[href="#exchanges"].inline-flex:not(.bg-gradient-to-r):not(.hn-broker-eyebrow),
+html body .partner-btn--ghost:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*),
+html body .bk-arc-cta-ghost:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*) {
+    color: #e3ece6 !important;
+    background: #111916 !important;
+    background-image: none !important;
+    border: 1px solid rgba(159, 187, 170, .24) !important;
+    border-radius: var(--hn-btn-radius) !important;
+    box-shadow: none !important;
+}
+html body main > section:first-of-type a[href="#exchanges"].inline-flex:not(.bg-gradient-to-r):not(.hn-broker-eyebrow):hover,
+html body .partner-btn--ghost:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*):hover,
+html body .bk-arc-cta-ghost:is(#hn-a,*):is(#hn-b,*):is(#hn-c,*):hover {
+    color: #16dfa0 !important;
+    border-color: rgba(22, 223, 160, .55) !important;
+    background: rgba(22, 223, 160, .08) !important;
+}
+
+/* bỏ quầng xanh quanh máy tính bảng, chỉ giữ bóng đổ trung tính */
+.bc-home-hero-art > .bc-home-hero-ipad,
+.bc-home-hero-art > .bc-home-hero-ipad:hover {
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .7), inset 0 1px 0 2px rgba(255, 255, 255, .04) !important;
+}
+.hn-ipad-back { box-shadow: 0 40px 70px rgba(0, 0, 0, .55), 0 12px 22px rgba(0, 0, 0, .4) !important; }
+.hn-ipad-backlight { display: none !important; }
+.hn-ipad-ground { background: radial-gradient(closest-side, rgba(0, 0, 0, .6), rgba(0, 0, 0, .25) 55%, transparent) !important; }
+.bc-home-hero-art .bc-home-hero-flip-stage { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .6) !important; }
+
+/* thẻ sàn nháy sáng khi được mở từ khung chat */
+#exchanges .partner-card.hn-card-flash .partner-card-shell {
+    animation: hn-card-flash 1.6s ease;
+}
+@keyframes hn-card-flash {
+    0%, 100% { box-shadow: none; }
+    30%, 70% { box-shadow: 0 0 0 3px var(--hn-brand), 0 0 40px color-mix(in srgb, var(--hn-brand) 50%, transparent); }
+}
+
+/* ==========================================================================
+   3 bước nhận hoàn phí: mỗi thẻ có cảnh minh hoạ động, sáng lần lượt
+   ========================================================================== */
+#why .hn-steps { position: relative; gap: 22px !important; }
+#why .hn-steps .bc-edu-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 20px 22px !important;
+    overflow: visible;
+    border: 1px solid rgba(159, 187, 170, .16) !important;
+    border-radius: 20px !important;
+    background: linear-gradient(165deg, #131d18, #0e1512 80%) !important;
+    transition: transform .45s cubic-bezier(.2, .8, .2, 1), border-color .45s ease, box-shadow .45s ease !important;
+}
+#why .hn-steps .bc-edu-card::before { opacity: .35; transition: opacity .45s ease; }
+#why .hn-steps .bc-edu-card.is-active {
+    transform: translateY(-6px) !important;
+    border-color: rgba(22, 223, 160, .6) !important;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, .32), 0 0 40px rgba(22, 223, 160, .14) !important;
+}
+#why .hn-steps .bc-edu-card.is-active::before { opacity: 1; }
+#why .hn-steps .bc-edu-card.is-done { border-color: rgba(22, 223, 160, .3) !important; }
+#why .hn-steps .bc-edu-step {
+    position: absolute !important; top: 14px !important; right: 14px !important; z-index: 2;
+    transition: background .4s ease, color .4s ease, box-shadow .4s ease;
+}
+#why .hn-steps .bc-edu-card.is-active .bc-edu-step { background: #16dfa0 !important; color: #06271d !important; box-shadow: 0 0 16px rgba(22, 223, 160, .7); }
+#why .hn-steps .bc-edu-card h3 { margin-top: 16px !important; }
+#why .hn-steps .bc-edu-card a { margin-top: auto !important; padding-top: 12px; }
+
+/* mũi tên nối giữa các thẻ */
+@media (min-width: 900px) {
+    #why .hn-steps .bc-edu-card:not(:last-child)::after {
+        content: "→";
+        position: absolute; top: 92px; right: -22px; z-index: 3;
+        display: grid; place-items: center; width: 22px; height: 22px;
+        color: #16dfa0; font-weight: 900; font-size: 15px;
+        text-shadow: 0 0 10px rgba(22, 223, 160, .8);
+        animation: hn-nudge 1.2s ease-in-out infinite;
+    }
+}
+@keyframes hn-nudge { 50% { transform: translateX(4px); } }
+
+/* khung cảnh minh hoạ */
+.hn-step-scene {
+    position: relative;
+    height: 150px;
+    margin-top: 26px;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid rgba(159, 187, 170, .12);
+    background:
+        radial-gradient(90% 80% at 50% 0%, rgba(22, 223, 160, .1), transparent 70%),
+        #0a110e;
+}
+/* chỉ chạy hiệu ứng ở thẻ đang sáng cho nhẹ máy */
+#why .hn-steps .bc-edu-card:not(.is-active) .hn-step-scene * { animation-play-state: paused !important; }
+
+/* --- cảnh 1: chọn sàn --- */
+.hn-pick-list { display: grid; gap: 4px; padding: 10px 12px; }
+.hn-pick-item {
+    display: flex; align-items: center; gap: 8px;
+    height: 22px; padding: 0 8px 0 3px; border-radius: 8px;
+    border: 1px solid transparent;
+    color: #a9b9b0; font-size: 12px;
+    transition: background .3s ease, border-color .3s ease, color .3s ease;
+}
+.hn-pick-item img { width: 18px; height: 18px; border-radius: 50%; background: #fff; object-fit: cover; }
+.hn-pick-item b { flex: 1; font-weight: 700; }
+.hn-pick-item i { font-style: normal; font-weight: 900; color: #06271d; background: var(--hn-brand); width: 15px; height: 15px; border-radius: 50%; display: grid; place-items: center; font-size: 9px; opacity: 0; transform: scale(.4); transition: opacity .3s ease, transform .3s ease; }
+.hn-pick-item.is-picked {
+    color: #fff;
+    border-color: color-mix(in srgb, var(--hn-brand) 70%, transparent);
+    background: color-mix(in srgb, var(--hn-brand) 16%, transparent);
+}
+.hn-pick-item.is-picked i { opacity: 1; transform: none; }
+.hn-cursor {
+    position: absolute; left: 62%; top: 14px; width: 18px; height: 18px;
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .5));
+    transition: top .55s cubic-bezier(.65, 0, .35, 1);
+}
+.hn-cursor svg { width: 100%; height: 100%; }
+.hn-cursor.is-click { animation: hn-click .3s ease; }
+@keyframes hn-click { 50% { transform: scale(.8); } }
+
+/* --- cảnh 2: điền mã giới thiệu --- */
+.hn-form-card {
+    position: absolute; inset: 16px 18px;
+    display: flex; flex-direction: column; gap: 7px;
+}
+.hn-form-label { color: #8ea398; font-size: 11px; font-weight: 700; letter-spacing: .04em; }
+.hn-form-field {
+    display: flex; align-items: center; height: 34px; padding: 0 11px;
+    border-radius: 10px; border: 1px solid rgba(22, 223, 160, .4); background: #0f1915;
+    color: #16dfa0; font-weight: 800; font-size: 13px; letter-spacing: .06em;
+}
+.hn-type { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; animation: hn-type 5s steps(10) infinite; }
+.hn-caret { width: 2px; height: 16px; margin-left: 2px; background: #16dfa0; animation: hn-blink .8s step-end infinite; }
+.hn-form-btn {
+    position: relative; height: 34px; margin-top: 4px; border-radius: 10px; overflow: hidden;
+    background: #16dfa0; color: #06271d; font-weight: 800; font-size: 13px;
+}
+.hn-form-btn > span { position: absolute; inset: 0; display: grid; place-items: center; }
+.hn-form-btn-idle { animation: hn-btn-idle 5s infinite; }
+.hn-form-btn-done { background: #0fb985; color: #fff; opacity: 0; animation: hn-btn-done 5s infinite; }
+@keyframes hn-type { 0%, 8% { width: 0; } 45%, 100% { width: 8.4em; } }
+@keyframes hn-blink { 50% { opacity: 0; } }
+@keyframes hn-btn-idle { 0%, 55% { opacity: 1; transform: none; } 58% { transform: scale(.94); } 62%, 100% { opacity: 0; } }
+@keyframes hn-btn-done { 0%, 60% { opacity: 0; transform: translateY(100%); } 66%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* --- cảnh 3: hoàn phí về ví --- */
+.hn-bars { position: absolute; left: 16px; bottom: 16px; display: flex; align-items: flex-end; gap: 6px; height: 80px; }
+.hn-bars i { width: 12px; height: var(--h); border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, #41f5b2, #0f8f66); transform-origin: bottom; animation: hn-bar 3.2s ease-in-out infinite; }
+.hn-bars i:nth-child(2) { animation-delay: .12s; } .hn-bars i:nth-child(3) { animation-delay: .24s; }
+.hn-bars i:nth-child(4) { animation-delay: .36s; } .hn-bars i:nth-child(5) { animation-delay: .48s; }
+@keyframes hn-bar { 0% { transform: scaleY(.15); } 40%, 100% { transform: scaleY(1); } }
+.hn-wallet { position: absolute; right: 22px; bottom: 18px; width: 64px; height: 54px; animation: hn-wallet 3.2s ease-in-out infinite; }
+.hn-wallet svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(22, 223, 160, .35)); }
+.hn-coin {
+    position: absolute; right: 42px; top: -24px;
+    display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+    font: 900 12px/1 system-ui, sans-serif; color: #7a5410;
+    background: radial-gradient(circle at 35% 30%, #fff3bf, #f5c94e 55%, #d99a1e);
+    box-shadow: 0 0 10px rgba(245, 201, 78, .7);
+    animation: hn-coin-drop 3.2s cubic-bezier(.5, 0, .75, 0) infinite;
+}
+.hn-coin-2 { right: 30px; animation-delay: .5s; }
+.hn-wallet-badge {
+    position: absolute; right: 12px; top: 12px;
+    padding: 4px 9px; border-radius: 999px;
+    background: rgba(22, 223, 160, .14); color: #16dfa0; border: 1px solid rgba(22, 223, 160, .35);
+    font-size: 11px; font-weight: 800;
+    animation: hn-badge 3.2s ease infinite;
+}
+@keyframes hn-coin-drop { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: 1; } 55% { transform: translateY(128px) rotate(200deg); opacity: 1; } 60%, 100% { transform: translateY(128px); opacity: 0; } }
+@keyframes hn-wallet { 0%, 52% { transform: none; } 58% { transform: scale(1.1) rotate(-3deg); } 66%, 100% { transform: none; } }
+@keyframes hn-badge { 0%, 55% { opacity: 0; transform: translateY(6px); } 65%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+@media (max-width: 899px) {
+    #why .hn-steps .bc-edu-card.is-active { transform: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hn-step-scene *, #why .hn-steps .bc-edu-card::after { animation: none !important; }
+    .hn-type { width: 8.4em; }
+    .hn-form-btn-idle { opacity: 0; } .hn-form-btn-done { opacity: 1; }
+}
+
+/* ===== Trang chi tiết GTCFX / FPG / VT: khối hoàn phí ở hero ===== */
+.bc-detail-dialog .hn-hero-tagline{margin:.35rem 0 .7rem;color:#a7b0a9;font-size:.9rem;line-height:1.5}
+.bc-detail-dialog .hn-donut-money{display:flex;flex-direction:column;align-items:center;line-height:1}
+.bc-detail-dialog .hn-donut-money small{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#8b948b;margin-bottom:4px}
+.bc-detail-dialog .hn-donut-money b{font-size:26px;color:#a6ff45}
+.bc-detail-dialog .hn-donut-money i{font-style:normal;font-size:11px;color:#8b948b;margin-top:3px}
+.bc-detail-dialog .hn-hero-facts{display:grid;gap:8px}
+.bc-detail-dialog .hn-hero-fact{display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border:1px solid rgba(255,255,255,.06);border-radius:10px;background:rgba(255,255,255,.02);font-size:12.5px}
+.bc-detail-dialog .hn-hero-fact span{color:#8b948b}
+.bc-detail-dialog .hn-hero-fact b{color:#e8efe9;text-align:right}
+html body .bc-detail-dialog .bk-hero-score.hn-hero-rebate{display:grid!important;grid-template-columns:118px minmax(0,1fr);align-items:center;gap:14px}
+html body .bc-detail-dialog .hn-hero-rebate .bk-donut{display:block!important;position:relative;width:118px;height:118px}
+html body .bc-detail-dialog .hn-hero-rebate .bk-donut-center{display:flex!important;position:absolute;inset:0;justify-content:center}
+@media (max-width:760px){html body .bc-detail-dialog .bk-hero-score.hn-hero-rebate{grid-template-columns:96px minmax(0,1fr);border-left:0;padding-left:0}
+html body .bc-detail-dialog .hn-hero-rebate .bk-donut{width:96px;height:96px}}
+
+/* ===== Sàn sắp ra mắt (dưới danh sách sàn) ===== */
+#exchanges .hn-soon{margin-top:28px;padding:18px;border:1px dashed rgba(159,187,170,.22);border-radius:18px;background:rgba(255,255,255,.015)}
+#exchanges .hn-soon-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:14px}
+#exchanges .hn-soon-head h3{margin:0;font-size:1rem;font-weight:800;color:#e8eeea;letter-spacing:.01em}
+#exchanges .hn-soon-head p{margin:0;flex-basis:100%;font-size:.82rem;color:#8b948b}
+#exchanges .hn-soon-dot{width:8px;height:8px;border-radius:50%;background:#f5b942;box-shadow:0 0 0 0 rgba(245,185,66,.6);animation:hnSoonPing 1.8s infinite}
+@keyframes hnSoonPing{70%{box-shadow:0 0 0 8px rgba(245,185,66,0)}100%{box-shadow:0 0 0 0 rgba(245,185,66,0)}}
+#exchanges .hn-soon-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+#exchanges .hn-soon-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 12px 14px;text-align:center;border:1px solid rgba(159,187,170,.14);border-radius:14px;background:#0c1310;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+#exchanges .hn-soon-card::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--hn-brand);opacity:.55}
+#exchanges .hn-soon-card:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--hn-brand) 45%,transparent)}
+#exchanges .hn-soon-logo{width:52px;height:52px;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.08);filter:grayscale(.35);transition:filter .2s ease}
+#exchanges .hn-soon-card:hover .hn-soon-logo{filter:none}
+#exchanges .hn-soon-logo img{width:100%;height:100%;object-fit:cover;display:block}
+#exchanges .hn-soon-info h3{margin:0 0 6px;font-size:.92rem;font-weight:800;color:#e8eeea}
+#exchanges .hn-soon-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#f5b942;background:rgba(245,185,66,.1);border:1px solid rgba(245,185,66,.3)}
+#exchanges .hn-soon-btn{margin-top:auto;width:100%;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:700;color:#cfe9dc;background:#111916;border:1px solid rgba(159,187,170,.2);text-decoration:none;transition:background .2s ease,color .2s ease}
+#exchanges .hn-soon-btn:hover{background:#16dfa0;color:#06271d;border-color:#16dfa0}
+@media (max-width:1199px){#exchanges .hn-soon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:639px){#exchanges .hn-soon{padding:14px}#exchanges .hn-soon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (prefers-reduced-motion:reduce){#exchanges .hn-soon-dot{animation:none}}
+
+/* ===== FPG TẠM ẨN — xoá khối này để hiện lại FPG
+   (nhớ bật lại "enabled": true cho fpg / mq-fpg trong scripts/08, option trong index.html, mẫu toast trong scripts/14) ===== */
+#exchanges .partner-card[data-broker="fpg"],
+html body #bk-so-sanh-forex #bk-arc-table tr.bk-arc-row[data-broker="fpg"]:is(#hn-a,*):is(#hn-b,*),
+.bc-broker-marquee-item[data-broker="fpg"],
+.bc-broker-option[data-broker-value="fpg"],
+.hn-chat-broker[data-chat-broker="fpg"],
+.hn-pick-item[style*="--hn-fpg"],
+.hn-float[style*="--hn-fpg"],
+.hn-logo-stack img[alt="FPG"],
+.hn-flow-brokers img[alt="FPG"],
+.bk-others-list li:has(> [data-open-broker-detail="fpg"]){display:none!important}
+@media (min-width:1200px){#exchanges .partner-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media (min-width:821px) and (max-width:1199px){
+  #exchanges .partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #exchanges .partner-grid>.partner-card,#exchanges .partner-grid>.partner-card:nth-child(4){grid-column:auto!important}
+}
+
+/* ===== Tiêu đề "Top sàn Forex uy tín hàng đầu" ===== */
+#exchanges .hn-top-hl{position:relative;white-space:nowrap;background:linear-gradient(90deg,#16dfa0,#a6ff45,#16dfa0);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hnTopShine 4s linear infinite}
+#exchanges .hn-top-hl::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#16dfa0,#a6ff45,transparent);transform-origin:left;animation:hnTopLine 1.2s .3s ease both}
+#exchanges .hn-top-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;padding:0;list-style:none}
+#exchanges .hn-top-trust li{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;color:#d9e4dd;background:rgba(22,223,160,.07);border:1px solid rgba(22,223,160,.25)}
+@keyframes hnTopShine{to{background-position:-200% 0}}
+@keyframes hnTopLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:520px){#exchanges .hn-top-hl{white-space:normal}#exchanges .hn-top-trust li{font-size:12px;padding:6px 11px}}
+@media (prefers-reduced-motion:reduce){#exchanges .hn-top-hl,#exchanges .hn-top-hl::after{animation:none}}
+
+/* Ẩn nút "Feedback" ở máy tính bảng đầu trang cho tới khi có ảnh feedback thật (xoá dòng này để hiện lại) */
+#bc-home-hero [data-flip-front] .bc-home-hero-flip-button{display:none!important}

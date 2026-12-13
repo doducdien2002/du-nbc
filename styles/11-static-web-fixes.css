@@ -1,0 +1,28 @@
+/* Fixes for running this exported project as a complete static website. */
+html {
+    min-height: 100%;
+    overflow-y: auto;
+    overflow-x: clip;
+}
+
+body {
+    min-height: 100%;
+    overflow-y: clip !important;
+    overflow-x: clip;
+}
+
+/* The original promo popup locked the whole page. Keep the popup available,
+   but never let it break mouse-wheel scrolling in the static build. */
+html.vrpop-lock {
+    overflow-y: auto !important;
+    overflow-x: clip !important;
+}
+
+html.vrpop-lock body {
+    overflow-y: visible !important;
+    overflow-x: clip !important;
+}
+
+img[data-static-fallback="true"] {
+    background: linear-gradient(135deg, rgba(37,99,235,.2), rgba(11,18,32,.96));
+}

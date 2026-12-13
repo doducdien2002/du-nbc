@@ -1,0 +1,10 @@
+            @media (max-width: 767px) {
+                html,body {
+                    max-width:100%;
+                    overflow-x: clip
+                }
+
+                #site-toolbar,#site-toolbar .max-w-7xl,#site-toolbar .toolbar-inner,#site-toolbar .toolbar-nav-list {
+                    max-width: 100%
+                }
+            }

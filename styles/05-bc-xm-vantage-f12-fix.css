@@ -1,0 +1,76 @@
+            /* XM + Vantage: inline SVG icons, matching the Exness payment-info cards. */
+            .bc-multi-detail [data-broker-page="xm"] .bk-pay-ic svg, .bc-multi-detail [data-broker-page="vantage"] .bk-pay-ic svg {
+                width: 17px!important;
+                height: 17px!important;
+                display: block!important
+            }
+
+            .bc-multi-detail [data-broker-page="xm"] .bk-regnote .bk-ic, .bc-multi-detail [data-broker-page="vantage"] .bk-regnote .bk-ic {
+                width: 17px;
+                height: 17px;
+                min-width: 17px;
+                display: block;
+                color: #ffd35f;
+                margin-top: 1px
+            }
+
+            .bc-multi-detail [data-broker-page="xm"] .bk-acct-arrow svg, .bc-multi-detail [data-broker-page="vantage"] .bk-acct-arrow svg {
+                width: 16px;
+                height: 16px;
+                display: block
+            }
+
+            /* Vantage F12 repair: Exness has method-title pills in gpanel2; Vantage has warning paragraphs instead. */
+            .bc-multi-detail [data-broker-page="vantage"] .bk-gpanel2 .bk-content>p {
+                display: block!important;
+                width: 100%!important;
+                max-width: none!important;
+                margin: 10px 0!important;
+                padding: 0!important;
+                border: 0!important;
+                border-radius: 0!important;
+                background: transparent!important;
+                color: inherit!important
+            }
+
+            .bc-multi-detail [data-broker-page="vantage"] .bk-note {
+                display: flex!important;
+                align-items: flex-start;
+                gap: 8px;
+                margin: 0!important;
+                padding: 11px 12px!important;
+                border-radius: 10px!important;
+                background: rgba(246,200,95,.055)!important;
+                border: 1px solid rgba(246,200,95,.14)!important;
+                color: #c7c0a4!important;
+                font-size: 10.5px!important;
+                line-height: 1.6!important
+            }
+
+            .bc-multi-detail [data-broker-page="vantage"] .bk-note .bk-note-ic {
+                width: 16px;
+                height: 16px;
+                min-width: 16px;
+                color: #ffd35f;
+                margin-top: 1px
+            }
+
+            .bc-multi-detail [data-broker-page="vantage"] .bk-note b {
+                color: #ffd35f
+            }
+
+            .bc-multi-detail [data-broker-page="vantage"] .bk-mail {
+                width: 100%;
+                box-sizing: border-box
+            }
+
+            .bc-multi-detail [data-broker-page="vantage"] .bk-mail-row {
+                width: 100%;
+                box-sizing: border-box
+            }
+
+            @media(max-width: 720px) {
+                .bc-multi-detail [data-broker-page="vantage"] .bk-note {
+                    font-size:10px!important
+                }
+            }

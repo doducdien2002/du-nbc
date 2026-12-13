@@ -1,0 +1,203 @@
+            /* ===== BackComFX PHP production enhancements ===== */
+            /* Broker logos: no white holder/border; use the original square logo artwork directly. */
+            .bk-arc-logo, .partner-logo-box {
+                background: transparent !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+            }
+
+            .bk-arc-logo {
+                border-radius: 9px !important
+            }
+
+            .bk-arc-logo img {
+                width: 34px !important;
+                height: 34px !important;
+                max-width: 34px !important;
+                object-fit: cover !important;
+                border-radius: 9px !important;
+                display: block !important;
+            }
+
+            .partner-logo-box img {
+                width: 58px !important;
+                height: 58px !important;
+                max-width: 58px !important;
+                object-fit: cover !important;
+                border-radius: 15px !important;
+                display: block !important;
+            }
+
+            /* Also keep detail/sidebar logos clean. */
+            .bc-detail-dialog .bk-logo {
+                background: transparent !important;
+                border-color: rgba(255,255,255,.08) !important
+            }
+
+            .bc-detail-dialog .bk-logo img {
+                border-radius: 12px
+            }
+
+            /* Real reviews */
+            .bc-real-review-summary {
+                align-items: stretch
+            }
+
+            .bc-review-distribution {
+                display: grid;
+                gap: 8px;
+                align-content: center
+            }
+
+            .bc-review-dist-row {
+                display: grid;
+                grid-template-columns: 42px 1fr 28px;
+                gap: 8px;
+                align-items: center;
+                color: #8c958e;
+                font-size: 10px
+            }
+
+            .bc-review-dist-row>i {
+                height: 6px;
+                overflow: hidden;
+                border-radius: 999px;
+                background: #171c18;
+                display: block
+            }
+
+            .bc-review-dist-row>i>b {
+                height: 100%;
+                display: block;
+                border-radius: 999px;
+                background: linear-gradient(90deg,#8DFF08,#00ffb5);
+                transition: width .3s ease
+            }
+
+            .bc-review-dist-row>em {
+                font-style: normal;
+                text-align: right;
+                color: #b8c0ba;
+                font-weight: 800
+            }
+
+            .bc-review-help {
+                margin: -2px 0 10px;
+                color: #7f8981;
+                font-size: 10.5px;
+                line-height: 1.55
+            }
+
+            .bc-review-rating-field {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin: 4px 0 3px;
+                color: #aeb6b0;
+                font-size: 11px;
+                font-weight: 800
+            }
+
+            .bc-review-stars {
+                display: flex;
+                gap: 2px
+            }
+
+            .bc-review-stars button {
+                appearance: none;
+                border: 0;
+                background: transparent;
+                color: #3d463f;
+                font-size: 24px;
+                line-height: 1;
+                cursor: pointer;
+                padding: 1px 2px;
+                transition: transform .14s ease,color .14s ease
+            }
+
+            .bc-review-stars button:hover {
+                transform: translateY(-1px)
+            }
+
+            .bc-review-stars button.is-on {
+                color: #f6c85f;
+                text-shadow: 0 0 12px rgba(246,200,95,.16)
+            }
+
+            .bc-review-submit {
+                margin-top: 9px
+            }
+
+            .bc-review-form-status {
+                min-height: 18px;
+                margin-top: 8px;
+                font-size: 10.5px;
+                color: #9aa39b
+            }
+
+            .bc-review-form-status.is-ok {
+                color: #9cff45
+            }
+
+            .bc-review-form-status.is-error {
+                color: #ff9b9b
+            }
+
+            .bc-review-hp {
+                position: absolute !important;
+                left: -99999px !important;
+                width: 1px !important;
+                height: 1px !important;
+                opacity: 0 !important;
+                pointer-events: none !important
+            }
+
+            .bc-real-review-list {
+                margin-top: 12px
+            }
+
+            .bc-review-empty {
+                padding: 13px;
+                border: 1px dashed rgba(255,255,255,.07);
+                border-radius: 11px;
+                color: #6f7871;
+                text-align: center;
+                font-size: 10.5px
+            }
+
+            .bc-review-stars-read {
+                color: #f6c85f;
+                letter-spacing: 1px;
+                font-size: 11px
+            }
+
+            .bc-review-stars-read .off {
+                color: #303631
+            }
+
+            .bc-review-verified {
+                margin-left: 5px;
+                color: #8DFF08;
+                font-size: 8px;
+                font-style: normal
+            }
+
+            @media(max-width: 640px) {
+                .bk-arc-logo img {
+                    width:36px !important;
+                    height: 36px !important;
+                    max-width: 36px !important
+                }
+
+                .partner-logo-box img {
+                    width: 52px !important;
+                    height: 52px !important;
+                    max-width: 52px !important
+                }
+
+                .bc-review-dist-row {
+                    grid-template-columns: 40px 1fr 24px
+                }
+            }

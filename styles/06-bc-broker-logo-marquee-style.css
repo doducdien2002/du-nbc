@@ -1,0 +1,216 @@
+            /* Dynamic broker logo marquee — 1–4 rows, unlimited items, optional timed row rotation. */
+            .bc-broker-marquee {
+                position: relative;
+                width: min(100%,1280px);
+                margin: 0 auto 18px;
+                padding: 18px 0;
+                overflow: hidden;
+                isolation: isolate;
+                border-top: 1px solid rgba(34,197,94,.06);
+                border-bottom: 1px solid rgba(34,197,94,.06);
+                background: linear-gradient(90deg,rgba(3,12,8,.18),rgba(7,18,12,.34),rgba(3,12,8,.18));
+                -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);
+                mask-image: linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)
+            }
+
+            .bc-broker-marquee-row {
+                position: relative;
+                overflow: hidden;
+                padding: 5px 0
+            }
+
+            .bc-broker-marquee-row+.bc-broker-marquee-row {
+                margin-top: 8px
+            }
+
+            .bc-broker-marquee.bc-rotate-rows .bc-broker-marquee-row {
+                display: none!important;
+                opacity: 0;
+                visibility: hidden
+            }
+
+            .bc-broker-marquee.bc-rotate-rows .bc-broker-marquee-row.is-active {
+                display: block!important;
+                opacity: 1;
+                visibility: visible;
+                animation: bcMarqueeRowIn .42s ease both
+            }
+
+            .bc-broker-marquee.bc-rotate-rows .bc-broker-marquee-row.is-active.is-single {
+                display: flex!important
+            }
+
+            @keyframes bcMarqueeRowIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(6px)
+                }
+
+                to {
+                    opacity: 1;
+                    transform: none
+                }
+            }
+
+            .bc-broker-marquee-track {
+                display: flex;
+                width: max-content;
+                align-items: center;
+                gap: var(--bc-marquee-gap,28px);
+                animation: bcBrokerLogoRun var(--bc-marquee-speed,28s) linear infinite;
+                will-change: transform
+            }
+
+            .bc-broker-marquee-track.is-right {
+                animation-direction: reverse
+            }
+
+            /* A row with exactly one configured logo must stay as ONE logo — never clone/fill it. */
+            .bc-broker-marquee-row.is-single {
+                display: flex;
+                justify-content: center;
+                overflow: visible
+            }
+
+            .bc-broker-marquee-row.is-single .bc-broker-marquee-track {
+                width: 100%;
+                justify-content: center;
+                animation: none!important;
+                transform: none!important;
+                will-change: auto
+            }
+
+            .bc-broker-marquee-row.is-single .bc-broker-marquee-set {
+                width: auto;
+                justify-content: center
+            }
+
+            .bc-broker-marquee:hover .bc-broker-marquee-track {
+                animation-play-state: paused
+            }
+
+            .bc-broker-marquee.bc-no-pause:hover .bc-broker-marquee-track {
+                animation-play-state: running
+            }
+
+            .bc-broker-marquee-set {
+                display: flex;
+                align-items: center;
+                gap: var(--bc-marquee-gap,28px);
+                flex: none
+            }
+
+            .bc-broker-marquee-item {
+                position: relative;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                width: 176px;
+                height: 90px;
+                padding: 0;
+                flex: none;
+                border: 1px solid rgba(255,255,255,.07);
+                border-radius: 14px;
+                text-decoration: none;
+                background: rgba(255,255,255,.025);
+                transition: transform .22s ease,filter .22s ease,border-color .22s ease,background .22s ease;
+                overflow: hidden
+            }
+
+            .bc-broker-marquee-item:hover {
+                transform: translateY(-2px) scale(1.025);
+                filter: brightness(1.1);
+                border-color: rgba(141,255,8,.22);
+                background: rgba(255,255,255,.045)
+            }
+
+            .bc-broker-marquee-ad {
+                position: absolute;
+                right: 6px;
+                bottom: 6px;
+                z-index: 3;
+                min-width: 28px;
+                height: 19px;
+                padding: 0 6px;
+                border-radius: 5px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(180deg,#ffe34f,#ffc400);
+                border: 1px solid rgba(122,89,0,.55);
+                box-shadow: 0 2px 8px rgba(0,0,0,.22);
+                color: #241b00;
+                font-size: 10px;
+                line-height: 1;
+                font-weight: 950;
+                letter-spacing: .03em
+            }
+
+            .bc-broker-marquee-item img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                max-width: none;
+                max-height: none;
+                object-fit: cover;
+                object-position: center;
+                border-radius: inherit;
+                user-select: none;
+                -webkit-user-drag: none
+            }
+
+            @keyframes bcBrokerLogoRun {
+                from {
+                    transform: translate3d(0,0,0)
+                }
+
+                to {
+                    transform: translate3d(calc(-50% - (var(--bc-marquee-gap,28px) / 2)),0,0)
+                }
+            }
+
+            @media(max-width: 768px) {
+                .bc-broker-marquee {
+                    padding:12px 0;
+                    margin-bottom: 8px;
+                    -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);
+                    mask-image: linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)
+                }
+
+                .bc-broker-marquee-row+.bc-broker-marquee-row {
+                    margin-top: 5px
+                }
+
+                .bc-broker-marquee-track,.bc-broker-marquee-set {
+                    --bc-marquee-gap: 14px
+                }
+
+                .bc-broker-marquee-item {
+                    width: 132px;
+                    height: 68px;
+                    padding: 0;
+                    border-radius: 11px
+                }
+
+                .bc-broker-marquee-item img {
+                    width: 100%;
+                    height: 100%;
+                    max-width: none;
+                    max-height: none;
+                    object-fit: cover
+                }
+
+                .bc-broker-marquee-ad {
+                    right: 4px;
+                    bottom: 4px;
+                    height: 17px;
+                    min-width: 24px;
+                    font-size: 8px
+                }
+            }
+
+            @media(prefers-reduced-motion:reduce) {
+                .bc-broker-marquee-track {
+                    animation-duration: 70s
+                }
+            }

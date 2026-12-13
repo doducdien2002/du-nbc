@@ -1,0 +1,342 @@
+            /* ===== MULTI-BROKER DETAIL (XM / Vantage / HFM / SCEX / VTMarkets / ECMarkets) ===== */
+            .bc-multi-detail .bk-page>[data-broker-page][hidden] {
+                display: none!important
+            }
+
+            .bc-multi-detail [data-broker-page] {
+                padding: 0
+            }
+
+            .bc-multi-detail .bk-tabradio,.bc-multi-detail .bk-gradio {
+                display: none!important
+            }
+
+            .bc-multi-detail .bk-tabnav button {
+                appearance: none;
+                border: 0;
+                font: inherit;
+                cursor: pointer
+            }
+
+            .bc-multi-detail .bk-tabnav button.is-active {
+                color: #081008!important;
+                background: var(--bk-green)!important;
+                box-shadow: 0 8px 24px rgba(141,255,8,.12)!important
+            }
+
+            .bc-multi-detail .bk-panel {
+                display: none!important
+            }
+
+            .bc-multi-detail .bk-panel.is-active {
+                display: block!important;
+                animation: bkPanelIn .28s ease both
+            }
+
+            .bc-multi-detail .bk-gtoggle button {
+                appearance: none;
+                border: 0;
+                font: inherit;
+                cursor: pointer;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 8px 12px;
+                border-radius: 9px;
+                color: #8d958f;
+                background: transparent;
+                font-size: 10.5px;
+                font-weight: 800
+            }
+
+            .bc-multi-detail .bk-gtoggle button.is-active {
+                color: #071007;
+                background: #8dff08
+            }
+
+            .bc-multi-detail .bk-gpanel {
+                display: none!important
+            }
+
+            .bc-multi-detail .bk-gpanel.is-active {
+                display: block!important
+            }
+
+            .bc-multi-detail .bk-rating {
+                appearance: none;
+                border: 0;
+                background: transparent;
+                padding: 0;
+                font: inherit;
+                text-align: left
+            }
+
+            .bc-multi-detail .bk-mail {
+                display: grid;
+                gap: 7px;
+                margin: 12px 0 4px;
+                padding: 10px;
+                border: 1px solid rgba(141,255,8,.13);
+                border-radius: 12px;
+                background: rgba(141,255,8,.035)
+            }
+
+            .bc-multi-detail .bk-mail-row {
+                display: grid;
+                grid-template-columns: 74px minmax(0,1fr) 34px;
+                gap: 8px;
+                align-items: center;
+                padding: 8px 9px;
+                border-radius: 9px;
+                background: #0d110d;
+                border: 1px solid rgba(255,255,255,.055)
+            }
+
+            .bc-multi-detail .bk-mail-lbl {
+                color: #7f8981;
+                font-size: 9px;
+                font-weight: 800;
+                text-transform: uppercase;
+                letter-spacing: .06em
+            }
+
+            .bc-multi-detail .bk-mail-val {
+                min-width: 0;
+                color: #dce4dd;
+                font-size: 10.5px;
+                line-height: 1.5;
+                overflow-wrap: anywhere
+            }
+
+            .bc-multi-detail .bk-mail-row>.bk-copy {
+                width: 32px;
+                height: 32px;
+                display: grid;
+                place-items: center;
+                padding: 0;
+                border-radius: 8px
+            }
+
+            .bc-multi-detail .bk-note {
+                display: block;
+                margin: 10px 0;
+                padding: 11px 12px;
+                border-radius: 10px;
+                background: rgba(246,200,95,.055);
+                border: 1px solid rgba(246,200,95,.14);
+                color: #c7c0a4;
+                font-size: 10.5px;
+                line-height: 1.6
+            }
+
+            .bc-multi-detail .bk-note b {
+                color: #ffd35f
+            }
+
+            .bc-multi-detail .bc-cycle-card {
+                margin-bottom: 12px;
+                background: radial-gradient(circle at 100% 0,rgba(141,255,8,.09),transparent 35%),#101410!important;
+                border-color: rgba(141,255,8,.14)!important
+            }
+
+            .bc-multi-detail .bk-bonus-kicker {
+                display: inline-flex;
+                padding: 5px 9px;
+                margin-bottom: 8px;
+                border-radius: 999px;
+                color: #a6ff45;
+                background: rgba(141,255,8,.07);
+                border: 1px solid rgba(141,255,8,.15);
+                font-size: 9px;
+                font-weight: 900;
+                letter-spacing: .08em
+            }
+
+            .bc-multi-detail .bk-bonus-actions {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-top: 12px
+            }
+
+            .bc-multi-detail .bk-bonus-copy {
+                min-height: 39px;
+                padding: 0 12px
+            }
+
+            .bc-multi-detail .bk-seo img,.bc-multi-detail .bk-seo picture {
+                max-width: 100%
+            }
+
+            .bc-multi-detail code {
+                color: #9eff36;
+                background: rgba(141,255,8,.07);
+                border: 1px solid rgba(141,255,8,.11);
+                border-radius: 6px;
+                padding: 2px 5px;
+                overflow-wrap: anywhere
+            }
+
+            .bc-multi-detail .bk-content ol {
+                counter-reset: bcsteps;
+                list-style: none!important;
+                padding-left: 0!important;
+                margin-left: 0!important
+            }
+
+            .bc-multi-detail .bk-content ol>li {
+                counter-increment: bcsteps;
+                position: relative;
+                padding-left: 42px!important;
+                min-height: 31px;
+                margin: 0 0 7px!important
+            }
+
+            .bc-multi-detail .bk-content ol>li::before {
+                content: counter(bcsteps);
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 27px;
+                height: 27px;
+                display: grid;
+                place-items: center;
+                border-radius: 999px;
+                color: #8dff08;
+                background: rgba(141,255,8,.10);
+                border: 1px solid rgba(141,255,8,.42);
+                font-size: 11px;
+                font-weight: 900;
+                line-height: 1
+            }
+
+            .bc-multi-detail .bk-guide-cta {
+                margin-top: 14px;
+                padding: 18px!important;
+                border: 1px solid rgba(141,255,8,.25)!important;
+                border-radius: 16px!important;
+                background: linear-gradient(115deg,rgba(141,255,8,.075),rgba(141,255,8,.025) 42%,rgba(0,255,181,.018))!important
+            }
+
+            .bc-multi-detail .bk-guide-copy {
+                min-width: 148px;
+                min-height: 48px;
+                border-style: dashed!important;
+                border-color: rgba(141,255,8,.55)!important;
+                background: #172016!important;
+                color: #fff!important;
+                font-size: 15px!important;
+                font-weight: 900!important
+            }
+
+            .bc-multi-detail .bk-guide-go {
+                min-height: 48px!important;
+                padding: 0 20px!important;
+                font-size: 11px!important;
+                font-weight: 900!important;
+                text-transform: uppercase;
+                letter-spacing: .02em;
+                background: linear-gradient(100deg,#76ff00,#20efb6)!important;
+                color: #061006!important
+            }
+
+            .bc-multi-detail .bk-guide-trust {
+                font-size: 9px!important
+            }
+
+            .bc-multi-detail .bk-guide-trust svg {
+                color: #8dff08;
+                vertical-align: -2px;
+                margin-right: 4px
+            }
+
+            .bc-multi-detail .bk-acct-track {
+                scroll-behavior: smooth
+            }
+
+            .bc-multi-detail .bk-others-cmp {
+                display: none!important
+            }
+
+            .bc-multi-detail .bk-rvform input,.bc-multi-detail .bk-rvform textarea {
+                width: 100%;
+                margin-top: 8px;
+                padding: 10px 11px;
+                border-radius: 9px;
+                border: 1px solid rgba(255,255,255,.08);
+                background: #0b0e0b;
+                color: #e8eee9;
+                outline: none
+            }
+
+            .bc-multi-detail .bk-rvform input:focus,.bc-multi-detail .bk-rvform textarea:focus {
+                border-color: rgba(141,255,8,.32)
+            }
+
+            @media(max-width: 720px) {
+                .bc-multi-detail .bk-mail-row {
+                    grid-template-columns:1fr 34px
+                }
+
+                .bc-multi-detail .bk-mail-lbl {
+                    grid-column: 1/-1
+                }
+
+                .bc-multi-detail .bk-guide-cta {
+                    padding: 13px!important
+                }
+
+                .bc-multi-detail .bk-guide-copy {
+                    width: 100%;
+                    min-width: 0
+                }
+
+                .bc-multi-detail .bk-guide-go {
+                    width: 100%;
+                    justify-content: center
+                }
+
+                .bc-multi-detail .bk-content ol>li {
+                    padding-left: 37px!important
+                }
+
+                .bc-multi-detail .bk-content ol>li::before {
+                    width: 25px;
+                    height: 25px
+                }
+            }
+
+            .bc-multi-detail .backcom-note-block {
+                margin: 10px 0;
+                padding: 11px 12px;
+                border-radius: 10px;
+                border: 1px solid rgba(141,255,8,.13);
+                background: rgba(141,255,8,.045);
+                color: #aab4ac;
+                font-size: 10.5px;
+                line-height: 1.65
+            }
+
+            .bc-multi-detail .backcom-note-block strong {
+                color: #dfffc2
+            }
+
+            .bc-multi-detail .bk-tabnav button {
+                flex: 1 0 auto;
+                min-width: 135px;
+                padding: 10px 13px;
+                border-radius: 9px;
+                text-align: center;
+                color: #8f9891;
+                font-size: 12px;
+                font-weight: 800;
+                cursor: pointer;
+                transition: .2s ease;
+                background: transparent
+            }
+
+            .bc-multi-detail .bk-tabnav button:hover {
+                color: #e5eae6;
+                background: rgba(255,255,255,.035)
+            }
